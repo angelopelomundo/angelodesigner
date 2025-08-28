@@ -74,29 +74,66 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center gap-12 p-8">
-      {/* Top black banner com título */}
-      <div className="bg-black rounded-lg px-8 py-4 w-[320px] text-center shadow-lg">
-        <h1
-          className="text-3xl font-extrabold text-yellow-500 tracking-wide font-sans"
-          style={{ fontFamily: "'Montserrat', sans-serif, 'Ubuntu', sans-serif" }}
-        >
-          Angelo Designer
-        </h1>
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: '48px',
+      padding: '32px',
+      background: 'linear-gradient(to bottom, #f0f0f0, #e0e0e0)',
+      borderRadius: '24px',
+    }}>
+      {/* Container de Posicionamento para Vídeo e Título Flutuante */}
+      <div style={{ position: 'relative', width: '100%' }}>
+        {/* Container do vídeo */}
+        <div className="w-full aspect-video rounded-xl shadow-lg overflow-hidden">
+          <VideoContainer />
+        </div>
+
+        {/* Título Flutuante */}
+        <div style={{
+          position: 'absolute',
+          top: '2rem',
+          left: '2rem',
+          zIndex: 10,
+          background: 'linear-gradient(to right, #1a202c, #a0aec0)',
+          width: '650px',
+          height: '63px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+          borderRadius: '9999px',
+        }}>
+          <h1 style={{
+            fontFamily: "Tahoma, sans-serif",
+            fontSize: '40px',
+            color: '#ebc909',
+            fontWeight: 'normal',
+          }}>
+            Angelo Designer
+          </h1>
+        </div>
       </div>
 
-      {/* Container do vídeo quadrado com cantos arredondados */}
-      <div className="rounded-3xl shadow-lg overflow-hidden w-[720px] h-[720px]">
-        <VideoContainer />
-      </div>
-
-      {/* Retângulo texto abaixo do vídeo com background degradê e texto black */}
-      <div
-        className="w-[720px] rounded-lg p-8 shadow-md"
-        style={{ background: "linear-gradient(to bottom, #f7f7f7, #ffffff)" }}
-      >
-        <p className="text-black text-center text-2xl font-semibold">
-          Alguns de nossos apps exclusivos
+      {/* Retângulo de subtítulo */}
+      <div style={{
+        height: '64px',
+        padding: '0 2rem',
+        background: 'linear-gradient(to right, #8D9193, #EEF7F9)',
+        borderRadius: '9999px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+      }}>
+        <p style={{
+          fontFamily: "'Lato', sans-serif",
+          fontSize: '32px',
+          color: '#1a202c',
+        }}>
+          alguns de nossos apps exclusivos
         </p>
       </div>
 
@@ -104,18 +141,63 @@ export default function App() {
       <ImageGrid images={snapshots} />
 
       {/* Heading panes: 6 blocos separados com sombras, margens e cantos arredondados */}
-      <div className="flex flex-wrap justify-center gap-10 max-w-[1407px] mt-12">
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, 1fr)',
+        gap: '40px',
+        maxWidth: '1407px',
+        width: '100%',
+        marginTop: '48px',
+      }}>
         {panesData.map((pane, idx) => (
-          <div key={idx} className="shadow-lg rounded-xl bg-white p-4">
+          <div key={idx} style={{
+            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            borderRadius: '12px',
+            backgroundColor: 'white',
+            padding: '16px',
+          }}>
             <ContentPane {...pane} />
           </div>
         ))}
       </div>
 
-      {/* Bloco de contato abaixo com sombra, cantos arredondados e padding */}
-      <div className="w-[720px] rounded-lg shadow-lg p-6 mt-12 bg-white flex flex-col items-center">
-        <h2 className="text-xl font-semibold mb-4">Contato</h2>
-        <p className="text-center">Email: contato@angelodesigner.com</p>
+      {/* Bloco de contato - Rodapé */}
+      <div style={{
+        width: '100%',
+        maxWidth: '600px', // Limit width for better presentation
+        marginTop: '48px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '16px',
+        padding: '24px',
+        borderRadius: '12px',
+        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+        backgroundColor: 'white',
+      }}>
+        <h2 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0' }}>Entre em contato por email</h2>
+        <a
+          href="mailto:angelofel@hotmail.com"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '12px 24px',
+            background: 'linear-gradient(to right, #8D9193, #EEF7F9)',
+            borderRadius: '9999px',
+            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            textDecoration: 'none',
+            color: '#1a202c',
+            fontWeight: 'bold',
+            fontSize: '1rem',
+          }}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#1a202c">
+            <path d="M0 0h24v24H0V0z" fill="none"/>
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          angelofel@hotmail.com
+        </a>
       </div>
     </div>
   );

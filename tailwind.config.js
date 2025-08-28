@@ -3,6 +3,9 @@ module.exports = {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Lato', 'Tahoma', 'sans-serif'],
+      },
       borderRadius: {
         "extra-large": "28px", // para usar rounded-[var(--shape-corner-extra-large)] ou rounded-extra-large
       },

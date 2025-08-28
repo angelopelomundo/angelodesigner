@@ -4,7 +4,7 @@ import mainVideo from "../assets/main-video.mp4";
 export const VideoContainer = () => {
   return (
     <video
-      className="w-full h-full object-cover rounded-3xl"
+      className="w-full h-full object-cover rounded-xl"
       src={mainVideo}
       autoPlay
       muted

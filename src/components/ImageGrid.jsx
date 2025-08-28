@@ -2,13 +2,31 @@ import React from "react";
 
 export const ImageGrid = ({ images }) => {
   return (
-    <div className="grid grid-cols-5 gap-6 max-w-[1407px] w-full mb-12">
+    <div style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(5, 1fr)',
+      gap: '40px',
+      maxWidth: '1200px',
+      width: '100%',
+      marginBottom: '48px',
+    }}>
       {images.map((imgSrc, index) => (
-        <div key={index} className="overflow-hidden rounded-lg shadow-lg">
+        <div key={index} style={{
+          width: '213px',
+          height: '457px',
+          borderRadius: '24px',
+          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+          overflow: 'hidden',
+          justifySelf: 'center',
+        }}>
           <img
             src={imgSrc}
             alt={`Snapshot ${index + 1}`}
-            className="w-full h-auto object-cover"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
           />
         </div>
       ))}
