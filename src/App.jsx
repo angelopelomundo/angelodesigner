@@ -107,7 +107,7 @@ export default function App() {
           borderRadius: '9999px',
         }}>
           <h1 style={{
-            fontFamily: "Tahoma, sans-serif",
+            fontFamily: "'Lexend Zetta', sans-serif",
             fontSize: '40px',
             color: '#ebc909',
             fontWeight: 'normal',
@@ -175,7 +175,7 @@ export default function App() {
         boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
         backgroundColor: 'white',
       }}>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0' }}>Entre em contato por email</h2>
+        <h2 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0', fontFamily: "'Lato', sans-serif" }}>Entre em contato por email</h2>
         <a
           href="mailto:angelofel@hotmail.com"
           style={{
@@ -190,6 +190,7 @@ export default function App() {
             color: '#1a202c',
             fontWeight: 'bold',
             fontSize: '1rem',
+            fontFamily: "'Lato', sans-serif",
           }}
         >
           <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#1a202c">
